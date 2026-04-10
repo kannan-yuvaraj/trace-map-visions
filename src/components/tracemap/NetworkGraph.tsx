@@ -497,7 +497,7 @@ const NetworkGraph = () => {
 
       <div className="flex gap-4" ref={containerRef}>
         {/* Canvas */}
-        <div className="flex-1 relative">
+        <div className="flex-1 relative" ref={canvasWrapRef}>
           <canvas ref={canvasRef} className="w-full rounded-lg" />
 
           {/* Hover tooltip */}
