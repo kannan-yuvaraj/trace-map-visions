@@ -22,6 +22,9 @@ export interface NetworkNode {
   label: string;
   platform: string;
   size: number;
+  tier: number; // 0=origin, 1=first hop, 2=second hop, 3=leaf
+  followers?: string;
+  timestamp?: string;
   x?: number;
   y?: number;
 }
@@ -30,6 +33,15 @@ export interface NetworkLink {
   source: string;
   target: string;
   strength: number;
+  type: "seed" | "amplify" | "launder" | "organic";
+}
+
+export interface NetworkEvent {
+  time: string;
+  source: string;
+  target: string;
+  action: string;
+  platform: string;
 }
 
 export interface TimelinePoint {
@@ -74,37 +86,60 @@ export const mockHeatmapPoints: HeatmapPoint[] = [
 ];
 
 export const mockNetworkNodes: NetworkNode[] = [
-  { id: "origin", label: "ConspiracyBlog.net", platform: "Blog", size: 30 },
-  { id: "r1", label: "r/conspiracy", platform: "Reddit", size: 25 },
-  { id: "r2", label: "r/news", platform: "Reddit", size: 20 },
-  { id: "r3", label: "r/science", platform: "Reddit", size: 18 },
-  { id: "y1", label: "TruthSeeker TV", platform: "YouTube", size: 22 },
-  { id: "y2", label: "Dr. FakeName", platform: "YouTube", size: 20 },
-  { id: "y3", label: "NewsAnalysis", platform: "YouTube", size: 15 },
-  { id: "t1", label: "@InfoWarrior", platform: "Twitter", size: 24 },
-  { id: "t2", label: "@HealthTruth", platform: "Twitter", size: 18 },
-  { id: "t3", label: "@SenatorX", platform: "Twitter", size: 28 },
-  { id: "n1", label: "LocalNews.com", platform: "News", size: 16 },
-  { id: "n2", label: "FoxSegment", platform: "News", size: 22 },
-  { id: "f1", label: "FB Group: Truth", platform: "Facebook", size: 14 },
-  { id: "f2", label: "FB Page: Health", platform: "Facebook", size: 12 },
+  { id: "origin", label: "ConspiracyBlog.net", platform: "Blog", size: 34, tier: 0, followers: "12K", timestamp: "Mar 1, 08:14" },
+  { id: "r1", label: "r/conspiracy", platform: "Reddit", size: 26, tier: 1, followers: "1.8M", timestamp: "Mar 2, 11:03" },
+  { id: "r2", label: "r/news", platform: "Reddit", size: 22, tier: 2, followers: "28M", timestamp: "Mar 5, 14:22" },
+  { id: "r3", label: "r/science", platform: "Reddit", size: 18, tier: 3, followers: "31M", timestamp: "Mar 7, 09:41" },
+  { id: "y1", label: "TruthSeeker TV", platform: "YouTube", size: 24, tier: 1, followers: "340K", timestamp: "Mar 3, 16:55" },
+  { id: "y2", label: "Dr. FakeName", platform: "YouTube", size: 22, tier: 2, followers: "890K", timestamp: "Mar 6, 20:12" },
+  { id: "y3", label: "NewsAnalysis", platform: "YouTube", size: 16, tier: 3, followers: "52K", timestamp: "Mar 8, 11:30" },
+  { id: "t1", label: "@InfoWarrior", platform: "Twitter", size: 26, tier: 1, followers: "420K", timestamp: "Mar 2, 09:31" },
+  { id: "t2", label: "@HealthTruth", platform: "Twitter", size: 20, tier: 2, followers: "185K", timestamp: "Mar 4, 13:07" },
+  { id: "t3", label: "@SenatorX", platform: "Twitter", size: 30, tier: 2, followers: "2.1M", timestamp: "Mar 9, 08:00" },
+  { id: "n1", label: "LocalNews.com", platform: "News", size: 18, tier: 2, followers: "45K", timestamp: "Mar 7, 06:15" },
+  { id: "n2", label: "FoxSegment", platform: "News", size: 24, tier: 2, followers: "3.2M", timestamp: "Mar 10, 19:00" },
+  { id: "f1", label: "FB Group: Truth", platform: "Facebook", size: 15, tier: 3, followers: "28K", timestamp: "Mar 8, 22:40" },
+  { id: "f2", label: "FB Page: Health", platform: "Facebook", size: 13, tier: 3, followers: "15K", timestamp: "Mar 9, 14:18" },
+  { id: "tg1", label: "TG: RedPill", platform: "Telegram", size: 17, tier: 3, followers: "62K", timestamp: "Mar 10, 03:22" },
+  { id: "p1", label: "Podcast: WakeUp", platform: "Podcast", size: 19, tier: 2, followers: "110K", timestamp: "Mar 8, 07:00" },
 ];
 
 export const mockNetworkLinks: NetworkLink[] = [
-  { source: "origin", target: "r1", strength: 0.9 },
-  { source: "origin", target: "t1", strength: 0.85 },
-  { source: "r1", target: "r2", strength: 0.7 },
-  { source: "r1", target: "y1", strength: 0.75 },
-  { source: "t1", target: "t2", strength: 0.8 },
-  { source: "t1", target: "y2", strength: 0.6 },
-  { source: "y1", target: "n1", strength: 0.65 },
-  { source: "t2", target: "t3", strength: 0.7 },
-  { source: "n1", target: "n2", strength: 0.75 },
-  { source: "n2", target: "t3", strength: 0.8 },
-  { source: "r2", target: "r3", strength: 0.5 },
-  { source: "y2", target: "f1", strength: 0.55 },
-  { source: "t2", target: "f2", strength: 0.45 },
-  { source: "y1", target: "y3", strength: 0.5 },
+  { source: "origin", target: "r1", strength: 0.95, type: "seed" },
+  { source: "origin", target: "t1", strength: 0.9, type: "seed" },
+  { source: "r1", target: "r2", strength: 0.7, type: "organic" },
+  { source: "r1", target: "y1", strength: 0.8, type: "amplify" },
+  { source: "t1", target: "t2", strength: 0.85, type: "amplify" },
+  { source: "t1", target: "y2", strength: 0.6, type: "amplify" },
+  { source: "y1", target: "n1", strength: 0.7, type: "launder" },
+  { source: "t2", target: "t3", strength: 0.75, type: "launder" },
+  { source: "n1", target: "n2", strength: 0.8, type: "launder" },
+  { source: "n2", target: "t3", strength: 0.85, type: "launder" },
+  { source: "r2", target: "r3", strength: 0.5, type: "organic" },
+  { source: "y2", target: "f1", strength: 0.55, type: "organic" },
+  { source: "t2", target: "f2", strength: 0.45, type: "organic" },
+  { source: "y1", target: "y3", strength: 0.5, type: "organic" },
+  { source: "y2", target: "p1", strength: 0.6, type: "amplify" },
+  { source: "f1", target: "tg1", strength: 0.5, type: "organic" },
+  { source: "t3", target: "p1", strength: 0.65, type: "amplify" },
+];
+
+export const mockNetworkEvents: NetworkEvent[] = [
+  { time: "00:00", source: "ConspiracyBlog.net", target: "r/conspiracy", action: "Posted article link", platform: "Reddit" },
+  { time: "00:12", source: "ConspiracyBlog.net", target: "@InfoWarrior", action: "Shared via DM", platform: "Twitter" },
+  { time: "01:45", source: "@InfoWarrior", target: "@HealthTruth", action: "Retweeted with commentary", platform: "Twitter" },
+  { time: "03:20", source: "r/conspiracy", target: "TruthSeeker TV", action: "Video created from thread", platform: "YouTube" },
+  { time: "06:10", source: "@HealthTruth", target: "@SenatorX", action: "Quoted tweet with endorsement", platform: "Twitter" },
+  { time: "08:30", source: "TruthSeeker TV", target: "LocalNews.com", action: "Cited as source in article", platform: "News" },
+  { time: "12:00", source: "@InfoWarrior", target: "Dr. FakeName", action: "Interview clip shared", platform: "YouTube" },
+  { time: "14:45", source: "r/conspiracy", target: "r/news", action: "Cross-posted by user", platform: "Reddit" },
+  { time: "18:00", source: "LocalNews.com", target: "FoxSegment", action: "Picked up for broadcast", platform: "News" },
+  { time: "22:30", source: "Dr. FakeName", target: "FB Group: Truth", action: "Video reshared", platform: "Facebook" },
+  { time: "24:00", source: "FoxSegment", target: "@SenatorX", action: "Senator references on-air", platform: "News" },
+  { time: "26:15", source: "r/news", target: "r/science", action: "Debunk thread created", platform: "Reddit" },
+  { time: "28:00", source: "@HealthTruth", target: "FB Page: Health", action: "Cross-platform share", platform: "Facebook" },
+  { time: "30:45", source: "Dr. FakeName", target: "Podcast: WakeUp", action: "Guest appearance booked", platform: "Podcast" },
+  { time: "33:00", source: "FB Group: Truth", target: "TG: RedPill", action: "Forwarded to Telegram channel", platform: "Telegram" },
 ];
 
 export const mockTimeline: TimelinePoint[] = [
