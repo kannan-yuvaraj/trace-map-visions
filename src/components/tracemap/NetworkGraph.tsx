@@ -56,6 +56,7 @@ const platformIcons: Record<string, string> = {
 };
 
 const NetworkGraph = () => {
+  const canvasRef = useRef<HTMLCanvasElement>(null);
   const canvasWrapRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const nodesRef = useRef<SimNode[]>([]);
