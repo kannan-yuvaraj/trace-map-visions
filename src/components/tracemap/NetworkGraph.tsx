@@ -56,7 +56,7 @@ const platformIcons: Record<string, string> = {
 };
 
 const NetworkGraph = () => {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const canvasWrapRef = useRef<HTMLDivElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const nodesRef = useRef<SimNode[]>([]);
   const particlesRef = useRef<Particle[]>([]);
@@ -101,7 +101,7 @@ const NetworkGraph = () => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
-    const container = containerRef.current;
+    const container = canvasWrapRef.current;
     if (!canvas || !container) return;
 
     const ctx = canvas.getContext("2d");
