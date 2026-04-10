@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Map, Network, Clock } from "lucide-react";
+import { Map, Network, Clock, Layers } from "lucide-react";
 import HeatmapView from "./HeatmapView";
 import NetworkGraph from "./NetworkGraph";
 import TimelineChart from "./TimelineChart";
+import LaunderingPathway from "./LaunderingPathway";
 
 const tabs = [
   { id: "heatmap", label: "Heatmap", icon: Map },
   { id: "network", label: "Network", icon: Network },
+  { id: "laundering", label: "Laundering", icon: Layers },
   { id: "timeline", label: "Timeline", icon: Clock },
 ];
 
@@ -48,6 +50,7 @@ const DashboardTabs = () => {
         >
           {active === "heatmap" && <HeatmapView />}
           {active === "network" && <NetworkGraph />}
+          {active === "laundering" && <LaunderingPathway />}
           {active === "timeline" && <TimelineChart />}
         </motion.div>
       </AnimatePresence>
