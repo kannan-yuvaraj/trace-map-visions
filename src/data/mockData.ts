@@ -6,6 +6,17 @@ export interface HeatmapPoint {
   platform: string;
 }
 
+export type SilenceType = "Immune" | "Skeptical" | "Saturated" | "Suppressed";
+
+export interface SilentRegion {
+  lat: number;
+  lng: number;
+  label: string;
+  type: SilenceType;
+  radius: number;
+  description: string;
+}
+
 export interface NetworkNode {
   id: string;
   label: string;
@@ -150,4 +161,19 @@ export const loadingSteps = [
   { label: "Computing spread probability...", icon: "chart" },
   { label: "Running simulation engine...", icon: "cpu" },
   { label: "Generating visualization data...", icon: "map" },
+];
+
+export const mockSilentRegions: SilentRegion[] = [
+  { lat: 60.1699, lng: 24.9384, label: "Helsinki", type: "Immune", radius: 12, description: "High media literacy; claim gained no traction" },
+  { lat: 64.1466, lng: -21.9426, label: "Reykjavik", type: "Immune", radius: 10, description: "Strong public trust in institutions" },
+  { lat: 56.9496, lng: 24.1052, label: "Riga", type: "Immune", radius: 9, description: "Active fact-checking ecosystem" },
+  { lat: 35.6895, lng: 51.389, label: "Tehran", type: "Suppressed", radius: 14, description: "State-level content filtering detected" },
+  { lat: 22.3193, lng: 114.1694, label: "Hong Kong", type: "Suppressed", radius: 11, description: "Platform restrictions limit spread" },
+  { lat: 21.0285, lng: 105.8542, label: "Hanoi", type: "Suppressed", radius: 10, description: "Government content moderation active" },
+  { lat: -34.6037, lng: -58.3816, label: "Buenos Aires", type: "Skeptical", radius: 13, description: "Community debunking countered narrative" },
+  { lat: 50.0755, lng: 14.4378, label: "Prague", type: "Skeptical", radius: 11, description: "Counter-narratives dominated discourse" },
+  { lat: 37.5665, lng: 126.978, label: "Seoul", type: "Skeptical", radius: 12, description: "Rapid fact-check response neutralized claim" },
+  { lat: 45.4215, lng: -75.6972, label: "Ottawa", type: "Saturated", radius: 13, description: "Audience already exposed to similar claims" },
+  { lat: 47.4979, lng: 19.0402, label: "Budapest", type: "Saturated", radius: 10, description: "Topic fatigue — engagement declined rapidly" },
+  { lat: -37.8136, lng: 144.9631, label: "Melbourne", type: "Saturated", radius: 12, description: "Prior waves exhausted audience attention" },
 ];
