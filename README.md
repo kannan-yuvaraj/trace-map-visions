@@ -1,79 +1,147 @@
-<div align="center">
+<p align="center">
+  <img src="docs/images/tracemap.svg" width="100%" alt="TraceMap. A rumour can look like news in 11 days. Six dots climb from a blog that seems 5% believable to a senator who seems 92% believable. A demo with a made-up story, not a fact-checker.">
+</p>
 
-# 🗺️ TraceMap
+<h3 align="center">A tiny blog makes something up. Eleven days later, a senator repeats it. TraceMap shows every step in between.</h3>
 
-### A rumour can look like news in 11 days. Watch how.
+<h2 align="center"><a href="https://trace-map-visions.vercel.app">Try it now: trace-map-visions.vercel.app</a></h2>
 
-TraceMap follows one false story from a tiny blog to a senator's speech, step by step.
+<p align="center">Free, no account, nothing to install.</p>
 
-### [▶ Open TraceMap](https://trace-map-visions.vercel.app)
+<p align="center">
+  <a href="#play-spot-the-trick">Spot the trick</a> &nbsp;·&nbsp;
+  <a href="#what-you-can-explore">What you can explore</a> &nbsp;·&nbsp;
+  <a href="#run-it">Run it</a> &nbsp;·&nbsp;
+  <a href="#good-to-know">Good to know</a>
+</p>
 
-[![TraceMap's home page](docs/images/home.png)](https://trace-map-visions.vercel.app)
+Rumours don't become believable all at once. Each time one is passed on, it loses a little of where it came from and picks up a little trust.
 
-</div>
+TraceMap takes one made-up story, "5G damages your DNA", and lets you follow it from person to person, place to place and day to day.
 
-> **This is a design demo.** The story, accounts, numbers and quotes are made up. Whatever you type, you see the same example: TraceMap doesn't check real claims.
+**It doesn't check real claims. It shows how a false one travels.**
+
+![TraceMap's home page, with a search box and the words: See how a rumour travels](docs/images/home.png)
+
+## Play: spot the trick
+
+Each of these is a step in the story. What makes it sound true? Guess, then click.
+
+<details>
+<summary>📝 <b>"Leaked documents prove 5G towers emit DNA-fragmenting radiation…"</b></summary>
+<br>
+
+**The documents don't exist.** "Leaked" sounds exciting, and explains why you can't see them.
+
+*How believable it seems so far: 5%*
+</details>
+
+<details>
+<summary>📣 <b>"They don't want you to see this."</b></summary>
+<br>
+
+**It makes you feel, so you don't stop to ask.** Who are "they"? It never says.
+
+*Now: 18%*
+</details>
+
+<details>
+<summary>🥼 <b>"As a former research scientist, I can confirm…"</b></summary>
+<br>
+
+**"Former" is doing a lot of work.** In the story, this person lost their credentials, and the studies they mention were made up.
+
+*Now: 42%*
+</details>
+
+<details>
+<summary>📰 <b>"Concerns grow over 5G safety as scientists raise alarm"</b></summary>
+<br>
+
+**"Scientists" is one person with a video.** The same one.
+
+*Now: 61%*
+</details>
+
+<details>
+<summary>🏛️ <b>"Multiple news outlets have confirmed growing scientific concerns."</b></summary>
+<br>
+
+**They all copied each other.** Follow the chain back and there is still just one blog.
+
+*Now: 92%* 🎉 *for the rumour, anyway.*
+</details>
+
+### One trick question
+
+<details>
+<summary>🤔 <b>5G can use higher-frequency radio waves than 4G. True or false?</b></summary>
+<br>
+
+**True.** That's how it works: wrap one false thing in a few true ones, and the whole parcel looks honest.
+</details>
 
 ## What you can explore
 
 | | |
 |---|---|
-| **🌍 Heatmap**<br>Where the rumour took off, and the places that ignored it.<br><br>![World map of the rumour](docs/images/heatmap.png) | **🕸️ Network**<br>Who passed it to whom.<br><br>![Accounts linked by who shared the rumour](docs/images/network.png) |
-| **🧼 Laundering**<br>How each step made it sound more believable.<br><br>![Six steps from a blog to a senator](docs/images/laundering.png) | **📈 Timeline**<br>How fast it grew, and how it faded.<br><br>![Posts rising and falling over a month](docs/images/timeline.png) |
+| 🌍 **Heatmap** | Where the story took off, and the cities that shrugged. |
+| 🕸️ **Network** | Who passed it to whom. Point at a dot to see more. |
+| 🧼 **Laundering** | The six steps that made it believable. Click one to see its trick. |
+| 📈 **Timeline** | How fast it grew, and how it faded. |
+
+![The Laundering tab. How believable the story seems climbs from 5% at a blog to 78% after a TV programme.](docs/images/laundering.png)
 
 <details>
-<summary><b>🧠 Quick quiz: which of these is true?</b></summary>
-
+<summary><b>See the other three</b></summary>
 <br>
 
-1. 5G can use higher-frequency radio waves than 4G.
-2. 5G breaks your DNA.
+![A world map with coloured dots where the story spread](docs/images/heatmap.png)
 
-<details>
-<summary>Show the answer</summary>
+![Accounts joined by lines showing who passed the story on](docs/images/network.png)
 
-<br>
-
-**Only the first.** That's the trick TraceMap shows: a rumour wraps something false in something true.
-
-</details>
+![Reddit and YouTube posts rising to a peak, then falling away](docs/images/timeline.png)
 </details>
 
-## Run it on your computer
+## Run it
 
-You need [Node.js](https://nodejs.org) (the LTS version).
+You only need the [website](https://trace-map-visions.vercel.app) to use TraceMap. To run your own copy, you need [Node.js](https://nodejs.org) 20 or newer.
 
-1. On this page, click **Code**, then **Download ZIP**, and unzip it.
-2. Open a terminal in that folder and run these, one at a time:
+**1. Download it.** On this page click the green **Code** button, then **Download ZIP**. Unzip it.
 
-```
+**2. Open a terminal in that folder.** On Windows, open the unzipped folder that has `README.md` in it, click the address bar, type `powershell` and press Enter.
+
+**3. Type these lines**, one at a time:
+
+```bash
 npm ci
-```
-```
 npm run dev
 ```
 
-3. Open **http://localhost:8080**.
+**4. Open http://localhost:8080** 🎉 Keep the terminal open while you use it.
 
-To stop it, press **Ctrl + C**.
+**Next time**, you only need the last line.
 
 <details>
-<summary><b>Something not working?</b></summary>
-
+<summary><b>🩹 Something isn't working</b></summary>
 <br>
 
-- **"npm is not recognized"**: install Node.js, then open a new terminal.
-- **The map is empty**: the country shapes come from the internet, so check your connection.
-
+- **"npm is not recognized":** install Node.js, then open a new terminal.
+- **"running scripts is disabled on this system":** type `npm.cmd` instead of `npm`.
+- **The map is empty:** the country shapes come from the internet, so check your connection.
 </details>
+
+## Good to know
+
+- **Everything in it is invented.** The accounts, numbers, quotes and dates are made up. Names of real places, websites and online groups are only there as scenery. They didn't do any of this.
+- **It gives everyone the same story.** Whatever you type, you see the 5G example. Don't use it to decide if something is true.
+- **It doesn't keep what you type.** There's no server and no account.
 
 <details>
 <summary><b>For developers</b></summary>
-
 <br>
 
-React, TypeScript, Vite and Tailwind. There's no server: the example lives in `src/data/mockData.ts`.
+React, TypeScript, Vite and Tailwind, started in [Lovable](https://lovable.dev). There's no backend: the whole story lives in [`src/data/mockData.ts`](src/data/mockData.ts) and [`LaunderingPathway.tsx`](src/components/tracemap/LaunderingPathway.tsx).
 
-Every push to `main` updates the live site, usually within a minute or two. `npm test` runs the tests, and `npm run build` makes the website. Started in [Lovable](https://lovable.dev).
-
+`npm test` runs the tests and `npm run build` makes the website. Every push to `main` updates the live site.
 </details>
