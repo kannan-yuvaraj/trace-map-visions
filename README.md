@@ -6,7 +6,9 @@
 
 TraceMap follows one false story from a tiny blog to a senator's speech, step by step.
 
-![TraceMap's home page](docs/images/home.png)
+### [▶ Open TraceMap](https://trace-map-visions.vercel.app)
+
+[![TraceMap's home page](docs/images/home.png)](https://trace-map-visions.vercel.app)
 
 </div>
 
@@ -72,6 +74,6 @@ To stop it, press **Ctrl + C**.
 
 React, TypeScript, Vite and Tailwind. There's no server: the example lives in `src/data/mockData.ts`.
 
-`npm test` runs the tests, and `npm run build` makes the website. Started in [Lovable](https://lovable.dev).
+Every push to `main` updates the live site, usually within a minute or two. `npm test` runs the tests, and `npm run build` makes the website. Started in [Lovable](https://lovable.dev).
 
 </details>
