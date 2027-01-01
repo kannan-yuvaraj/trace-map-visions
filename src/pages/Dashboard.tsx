@@ -2,10 +2,10 @@ import { useState, useCallback } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { ArrowLeft, Map } from "lucide-react";
-import LoaderOverlay from "@/components/tracemap/LoaderOverlay";
-import InsightCard from "@/components/tracemap/InsightCard";
-import DashboardTabs from "@/components/tracemap/DashboardTabs";
-import MetricsPanel from "@/components/tracemap/MetricsPanel";
+import LoaderOverlay from "@/components/tracetruth/LoaderOverlay";
+import InsightCard from "@/components/tracetruth/InsightCard";
+import DashboardTabs from "@/components/tracetruth/DashboardTabs";
+import MetricsPanel from "@/components/tracetruth/MetricsPanel";
 import { exampleClaim } from "@/data/mockData";
 
 const Dashboard = () => {
@@ -47,7 +47,7 @@ const Dashboard = () => {
                 <div>
                   <h1 className="text-lg font-bold font-mono">
                     <span className="neon-text-blue">TRACE</span>
-                    <span className="text-foreground">MAP</span>
+                    <span className="text-foreground">TRUTH AI</span>
                   </h1>
                   <p className="text-xs text-muted-foreground font-mono truncate max-w-xs">
                     Example: "{exampleClaim}"
@@ -59,7 +59,7 @@ const Dashboard = () => {
 
           <p role="note" className="glass-panel border-yellow-400/40 px-4 py-3 text-sm text-foreground">
             <strong className="text-yellow-400">This is a made-up example.</strong>{" "}
-            {query && <>TraceMap didn't check "{query}". </>}
+            {query && <>TraceTruth AI didn't check "{query}". </>}
             Every account, number and quote below is invented to show how a rumour can spread.
           </p>
 

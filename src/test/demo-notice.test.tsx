@@ -3,7 +3,7 @@ import { MemoryRouter } from "react-router-dom";
 import { expect, it, vi } from "vitest";
 import Dashboard from "@/pages/Dashboard";
 
-vi.mock("@/components/tracemap/DashboardTabs", () => ({ default: () => null }));
+vi.mock("@/components/tracetruth/DashboardTabs", () => ({ default: () => null }));
 
 it("never presents the sample report as a check of what the visitor typed", async () => {
   render(

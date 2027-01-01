@@ -1,8 +1,8 @@
 <p align="center">
-  <img src="docs/images/tracemap.svg" width="100%" alt="TraceMap. A rumour can look like news in 11 days. Six dots climb from a blog that seems 5% believable to a senator who seems 92% believable. A demo with a made-up story, not a fact-checker.">
+  <img src="docs/images/tracetruth.svg" width="100%" alt="TraceTruth AI. A rumour can look like news in 11 days. Six dots climb from a blog that seems 5% believable to a senator who seems 92% believable. A demo with a made-up story, not a fact-checker.">
 </p>
 
-<h3 align="center">A tiny blog makes something up. Eleven days later, a senator repeats it. TraceMap shows every step in between.</h3>
+<h3 align="center">A tiny blog makes something up. Eleven days later, a senator repeats it. TraceTruth AI shows every step in between.</h3>
 
 <h2 align="center"><a href="https://trace-map-visions.vercel.app">Try it now: trace-map-visions.vercel.app</a></h2>
 
@@ -17,11 +17,11 @@
 
 Rumours don't become believable all at once. Each time one is passed on, it loses a little of where it came from and picks up a little trust.
 
-TraceMap takes one made-up story, "5G damages your DNA", and lets you follow it from person to person, place to place and day to day.
+TraceTruth AI takes one made-up story, "5G damages your DNA", and lets you follow it from person to person, place to place and day to day.
 
 **It doesn't check real claims. It shows how a false one travels.**
 
-![TraceMap's home page, with a search box and the words: See how a rumour travels](docs/images/home.png)
+![TraceTruth AI's home page, with a search box and the words: See how a rumour travels](docs/images/home.png)
 
 ## Play: spot the trick
 
@@ -105,7 +105,7 @@ Each of these is a step in the story. What makes it sound true? Guess, then clic
 
 ## Run it
 
-You only need the [website](https://trace-map-visions.vercel.app) to use TraceMap. To run your own copy, you need [Node.js](https://nodejs.org) 20 or newer.
+You only need the [website](https://trace-map-visions.vercel.app) to use TraceTruth AI. To run your own copy, you need [Node.js](https://nodejs.org) 20 or newer.
 
 **1. Download it.** On this page click the green **Code** button, then **Download ZIP**. Unzip it.
 
@@ -135,13 +135,14 @@ npm run dev
 
 - **Everything in it is invented.** The accounts, numbers, quotes and dates are made up. Names of real places, websites and online groups are only there as scenery. They didn't do any of this.
 - **It gives everyone the same story.** Whatever you type, you see the 5G example. Don't use it to decide if something is true.
+- **There's no AI in it yet.** The report is written in advance, not worked out from what you type.
 - **It doesn't keep what you type.** There's no server and no account.
 
 <details>
 <summary><b>For developers</b></summary>
 <br>
 
-React, TypeScript, Vite and Tailwind, started in [Lovable](https://lovable.dev). There's no backend: the whole story lives in [`src/data/mockData.ts`](src/data/mockData.ts) and [`LaunderingPathway.tsx`](src/components/tracemap/LaunderingPathway.tsx).
+React, TypeScript, Vite and Tailwind, started in [Lovable](https://lovable.dev). There's no backend: the whole story lives in [`src/data/mockData.ts`](src/data/mockData.ts) and [`LaunderingPathway.tsx`](src/components/tracetruth/LaunderingPathway.tsx).
 
 `npm test` runs the tests and `npm run build` makes the website. Every push to `main` updates the live site.
 </details>

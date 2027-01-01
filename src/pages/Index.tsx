@@ -2,8 +2,8 @@ import { useState, useCallback } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { Map, Shield, Brain, BarChart3, Network, Globe } from "lucide-react";
-import ParticleBackground from "@/components/tracemap/ParticleBackground";
-import InputBar from "@/components/tracemap/InputBar";
+import ParticleBackground from "@/components/tracetruth/ParticleBackground";
+import InputBar from "@/components/tracetruth/InputBar";
 
 const features = [
   { icon: Globe, label: "Cross-Platform Signals", desc: "Sample Reddit, YouTube, Twitter" },
@@ -47,9 +47,9 @@ const Index = () => {
           </div>
 
           <div className="text-center">
-            <h1 className="text-5xl md:text-6xl font-black tracking-tight">
+            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black tracking-tight">
               <span className="neon-text-blue">TRACE</span>
-              <span className="text-foreground">MAP</span>
+              <span className="text-foreground">TRUTH AI</span>
             </h1>
             <p className="text-muted-foreground mt-3 text-lg max-w-xl">
               See how a rumour travels: where it starts, how it spreads, and how it comes to look true.

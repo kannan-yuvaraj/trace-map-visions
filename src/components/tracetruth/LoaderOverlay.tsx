@@ -74,7 +74,7 @@ const LoaderOverlay = ({ onComplete }: LoaderOverlayProps) => {
         </div>
 
         <h2 className="text-2xl font-bold neon-text-blue font-mono tracking-wider">
-          TRACEMAP
+          TRACETRUTH AI
         </h2>
 
         {/* Steps */}

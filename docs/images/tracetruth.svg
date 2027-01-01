@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 420" role="img" aria-labelledby="t" font-family="Segoe UI, Helvetica, Arial, sans-serif">
-  <title id="t">TraceMap. A rumour can look like news in 11 days. Six dots climb from a blog that seems 5% believable to a senator who seems 92% believable. A demo with made-up data.</title>
+  <title id="t">TraceTruth AI. A rumour can look like news in 11 days. Six dots climb from a blog that seems 5% believable to a senator who seems 92% believable. A demo with made-up data.</title>
   <style>
     .n { animation: glow 5s ease-in-out infinite; }
     .go { stroke-dasharray: 26 620; animation: go 5s linear infinite; }
@@ -29,7 +29,7 @@
   <g><circle cx="1166" cy="112" r="29" fill="#22d3ee" fill-opacity=".25" class="n" style="animation-delay:2.75s"/><circle cx="1166" cy="112" r="20" fill="#22d3ee"/></g>
   <text x="1166" y="76" text-anchor="middle" font-size="19" font-weight="700" fill="#22d3ee">92%</text>
   <text x="1166" y="160" text-anchor="middle" font-size="16" fill="#a3adc2">senator</text>
-  <text x="64" y="150" font-size="76" font-weight="900" letter-spacing="-2"><tspan fill="#4b8bff">TRACE</tspan><tspan fill="#f4f6fb">MAP</tspan></text>
+  <text x="64" y="150" font-size="76" font-weight="900" letter-spacing="-2"><tspan fill="#4b8bff">TRACE</tspan><tspan fill="#f4f6fb">TRUTH AI</tspan></text>
   <text x="66" y="212" font-size="31" font-weight="600" fill="#f4f6fb">A rumour can look like news</text>
   <text x="66" y="252" font-size="31" font-weight="600" fill="#f4f6fb">in 11 days. Watch how.</text>
   <text x="66" y="350" font-size="18" fill="#a3adc2">A demo with a made-up story. Not a fact-checker.</text>
