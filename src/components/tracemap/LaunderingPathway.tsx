@@ -88,7 +88,7 @@ const steps: LaunderingStep[] = [
     id: "s4",
     tier: 4,
     tierLabel: "MAINSTREAM BROADCAST",
-    source: "Fox News Segment",
+    source: "CableNews Tonight",
     platform: "Cable News",
     credibilityBefore: 61,
     credibilityAfter: 78,

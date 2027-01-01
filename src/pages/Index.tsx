@@ -6,9 +6,9 @@ import ParticleBackground from "@/components/tracemap/ParticleBackground";
 import InputBar from "@/components/tracemap/InputBar";
 
 const features = [
-  { icon: Globe, label: "Cross-Platform Signals", desc: "Reddit, YouTube, Twitter" },
-  { icon: Brain, label: "AI Narrative Analysis", desc: "GPT-powered insights" },
-  { icon: BarChart3, label: "Spread Modeling", desc: "Logistic probability curves" },
+  { icon: Globe, label: "Cross-Platform Signals", desc: "Sample Reddit, YouTube, Twitter" },
+  { icon: Brain, label: "Narrative Breakdown", desc: "True, false or misleading" },
+  { icon: BarChart3, label: "Spread Modeling", desc: "How fast a rumour grows" },
   { icon: Network, label: "Network Mapping", desc: "Propagation visualization" },
 ];
 
@@ -52,7 +52,7 @@ const Index = () => {
               <span className="text-foreground">MAP</span>
             </h1>
             <p className="text-muted-foreground mt-3 text-lg max-w-xl">
-              AI-powered misinformation intelligence. Trace the origin, map the spread, understand the impact.
+              See how a rumour travels: where it starts, how it spreads, and how it comes to look true.
             </p>
           </div>
         </motion.div>
@@ -91,7 +91,7 @@ const Index = () => {
           className="flex items-center gap-2 text-xs text-muted-foreground font-mono"
         >
           <Shield className="w-3 h-3" />
-          <span>Signal + Simulation Hybrid Intelligence</span>
+          <span>Design demo with made-up data. It doesn't check real claims.</span>
         </motion.div>
       </div>
     </div>

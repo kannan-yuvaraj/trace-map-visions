@@ -1,3 +1,6 @@
+/** Everything here is invented for the demo. Nothing is fetched or checked. */
+export const exampleClaim = "5G damages your DNA";
+
 export interface HeatmapPoint {
   lat: number;
   lng: number;
@@ -97,7 +100,7 @@ export const mockNetworkNodes: NetworkNode[] = [
   { id: "t2", label: "@HealthTruth", platform: "Twitter", size: 20, tier: 2, followers: "185K", timestamp: "Mar 4, 13:07" },
   { id: "t3", label: "@SenatorX", platform: "Twitter", size: 30, tier: 2, followers: "2.1M", timestamp: "Mar 9, 08:00" },
   { id: "n1", label: "LocalNews.com", platform: "News", size: 18, tier: 2, followers: "45K", timestamp: "Mar 7, 06:15" },
-  { id: "n2", label: "FoxSegment", platform: "News", size: 24, tier: 2, followers: "3.2M", timestamp: "Mar 10, 19:00" },
+  { id: "n2", label: "CableNews Tonight", platform: "News", size: 24, tier: 2, followers: "3.2M", timestamp: "Mar 10, 19:00" },
   { id: "f1", label: "FB Group: Truth", platform: "Facebook", size: 15, tier: 3, followers: "28K", timestamp: "Mar 8, 22:40" },
   { id: "f2", label: "FB Page: Health", platform: "Facebook", size: 13, tier: 3, followers: "15K", timestamp: "Mar 9, 14:18" },
   { id: "tg1", label: "TG: RedPill", platform: "Telegram", size: 17, tier: 3, followers: "62K", timestamp: "Mar 10, 03:22" },
@@ -133,9 +136,9 @@ export const mockNetworkEvents: NetworkEvent[] = [
   { time: "08:30", source: "TruthSeeker TV", target: "LocalNews.com", action: "Cited as source in article", platform: "News" },
   { time: "12:00", source: "@InfoWarrior", target: "Dr. FakeName", action: "Interview clip shared", platform: "YouTube" },
   { time: "14:45", source: "r/conspiracy", target: "r/news", action: "Cross-posted by user", platform: "Reddit" },
-  { time: "18:00", source: "LocalNews.com", target: "FoxSegment", action: "Picked up for broadcast", platform: "News" },
+  { time: "18:00", source: "LocalNews.com", target: "CableNews Tonight", action: "Picked up for broadcast", platform: "News" },
   { time: "22:30", source: "Dr. FakeName", target: "FB Group: Truth", action: "Video reshared", platform: "Facebook" },
-  { time: "24:00", source: "FoxSegment", target: "@SenatorX", action: "Senator references on-air", platform: "News" },
+  { time: "24:00", source: "CableNews Tonight", target: "@SenatorX", action: "Senator references on-air", platform: "News" },
   { time: "26:15", source: "r/news", target: "r/science", action: "Debunk thread created", platform: "Reddit" },
   { time: "28:00", source: "@HealthTruth", target: "FB Page: Health", action: "Cross-platform share", platform: "Facebook" },
   { time: "30:45", source: "Dr. FakeName", target: "Podcast: WakeUp", action: "Guest appearance booked", platform: "Podcast" },
@@ -190,12 +193,12 @@ export const mockMetrics = {
 };
 
 export const loadingSteps = [
-  { label: "Extracting signals from source...", icon: "signal" },
-  { label: "Scanning Reddit & YouTube APIs...", icon: "search" },
-  { label: "Analyzing narrative structure...", icon: "brain" },
-  { label: "Computing spread probability...", icon: "chart" },
-  { label: "Running simulation engine...", icon: "cpu" },
-  { label: "Generating visualization data...", icon: "map" },
+  { label: "Opening the example rumour...", icon: "signal" },
+  { label: "Loading sample Reddit & YouTube posts...", icon: "search" },
+  { label: "Laying out the story...", icon: "brain" },
+  { label: "Drawing the spread curve...", icon: "chart" },
+  { label: "Placing the sample accounts...", icon: "cpu" },
+  { label: "Drawing the map...", icon: "map" },
 ];
 
 export const mockSilentRegions: SilentRegion[] = [

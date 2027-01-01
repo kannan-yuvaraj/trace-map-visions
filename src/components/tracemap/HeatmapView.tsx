@@ -92,7 +92,7 @@ const HeatmapView = () => {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="flex items-center gap-3 mb-3 text-xs overflow-hidden"
+            className="flex flex-wrap items-center gap-3 mb-3 text-xs overflow-hidden"
           >
             <span className="text-muted-foreground font-mono text-[10px] uppercase tracking-wider">Silence:</span>
             {(Object.entries(silenceStyles) as [SilenceType, typeof silenceStyles[SilenceType]][]).map(([type, style]) => (

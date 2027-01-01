@@ -29,7 +29,7 @@ const InsightCard = () => {
       <div className="flex items-start justify-between">
         <div>
           <h3 className="text-xs font-mono uppercase tracking-widest text-muted-foreground mb-1">
-            AI Intelligence Report
+            Example report
           </h3>
           <p className="text-sm text-muted-foreground font-mono">
             Semantic Anchor: <span className="neon-text-cyan">"{data.semanticAnchor}"</span>
@@ -52,7 +52,7 @@ const InsightCard = () => {
         {/* Risk */}
         <motion.div whileHover={{ scale: 1.03 }} className="glass-panel p-4 text-center">
           <Target className="w-5 h-5 mx-auto mb-2 text-neon-purple" />
-          <div className={`text-2xl font-black ${riskColors[data.riskLevel]}`}>{data.riskLevel}</div>
+          <div className={`text-xl sm:text-2xl font-black ${riskColors[data.riskLevel]}`}>{data.riskLevel}</div>
           <div className="text-xs text-muted-foreground mt-1">Risk Level</div>
         </motion.div>
 
@@ -66,7 +66,7 @@ const InsightCard = () => {
         {/* Origin */}
         <motion.div whileHover={{ scale: 1.03 }} className="glass-panel p-4 text-center">
           <Calendar className="w-5 h-5 mx-auto mb-2 text-neon-blue" />
-          <div className="text-sm font-bold neon-text-blue">{data.originPlatform}</div>
+          <div className="text-[11px] sm:text-sm font-bold neon-text-blue break-words">{data.originPlatform}</div>
           <div className="text-xs text-muted-foreground mt-1">{data.originDate}</div>
         </motion.div>
       </div>

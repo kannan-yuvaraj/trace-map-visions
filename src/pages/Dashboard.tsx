@@ -6,11 +6,12 @@ import LoaderOverlay from "@/components/tracemap/LoaderOverlay";
 import InsightCard from "@/components/tracemap/InsightCard";
 import DashboardTabs from "@/components/tracemap/DashboardTabs";
 import MetricsPanel from "@/components/tracemap/MetricsPanel";
+import { exampleClaim } from "@/data/mockData";
 
 const Dashboard = () => {
   const location = useLocation();
   const navigate = useNavigate();
-  const query = (location.state as { query?: string })?.query || "5G DNA damage conspiracy";
+  const query = (location.state as { query?: string })?.query;
   const [loading, setLoading] = useState(true);
 
   const handleComplete = useCallback(() => setLoading(false), []);
@@ -49,20 +50,18 @@ const Dashboard = () => {
                     <span className="text-foreground">MAP</span>
                   </h1>
                   <p className="text-xs text-muted-foreground font-mono truncate max-w-xs">
-                    Analyzing: "{query}"
+                    Example: "{exampleClaim}"
                   </p>
                 </div>
               </div>
             </div>
-
-            <div className="flex items-center gap-2">
-              <span className="text-[10px] font-mono text-muted-foreground">STATUS</span>
-              <span className="flex items-center gap-1.5 text-xs font-mono text-neon-green">
-                <span className="w-1.5 h-1.5 rounded-full bg-neon-green animate-pulse" />
-                ANALYSIS COMPLETE
-              </span>
-            </div>
           </div>
+
+          <p role="note" className="glass-panel border-yellow-400/40 px-4 py-3 text-sm text-foreground">
+            <strong className="text-yellow-400">This is a made-up example.</strong>{" "}
+            {query && <>TraceMap didn't check "{query}". </>}
+            Every account, number and quote below is invented to show how a rumour can spread.
+          </p>
 
           {/* AI Insight */}
           <InsightCard />

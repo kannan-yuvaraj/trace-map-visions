@@ -18,12 +18,12 @@ const DashboardTabs = () => {
 
   return (
     <div>
-      <div className="flex gap-1 mb-4 glass-panel p-1 w-fit">
+      <div className="flex gap-1 mb-4 glass-panel p-1 w-fit max-w-full">
         {tabs.map((tab) => (
           <button
             key={tab.id}
             onClick={() => setActive(tab.id)}
-            className={`relative flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-mono transition-colors ${
+            className={`relative flex items-center gap-2 px-2 sm:px-4 py-2 rounded-lg text-xs sm:text-sm font-mono transition-colors ${
               active === tab.id ? "text-foreground" : "text-muted-foreground hover:text-foreground/70"
             }`}
           >
@@ -34,7 +34,7 @@ const DashboardTabs = () => {
                 transition={{ type: "spring", bounce: 0.2, duration: 0.4 }}
               />
             )}
-            <tab.icon className="w-4 h-4 relative z-10" />
+            <tab.icon className="hidden sm:block w-4 h-4 relative z-10" />
             <span className="relative z-10">{tab.label}</span>
           </button>
         ))}
